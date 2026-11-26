@@ -1,0 +1,27 @@
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-base);
+  align-items: flex-end;
+  padding-block: var(--space-base);
+  font-size: 0.8125rem;
+}
+.pagination__count {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-muted);
+  margin: 0;
+  margin-right: auto;
+}
+.pagination__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-base);
+}
+.pagination__actions {
+  min-height: 2.75rem;
+  display: flex;
+  gap: var(--space-sm);
+}

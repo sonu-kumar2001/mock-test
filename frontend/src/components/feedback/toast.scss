@@ -1,0 +1,142 @@
+.toast-stack {
+  --toast-inset: var(--space-lg);
+  position: fixed;
+  top: max(var(--toast-inset), env(safe-area-inset-top));
+  right: max(var(--toast-inset), env(safe-area-inset-right));
+  z-index: var(--z-toast);
+  width: min(
+    26rem,
+    calc(
+      100vw - 2 *
+        var(--toast-inset) - env(safe-area-inset-left) - env(
+          safe-area-inset-right
+        )
+    )
+  );
+  max-height: calc(
+    100dvh - 2 *
+      var(--toast-inset) - env(safe-area-inset-top) - env(
+        safe-area-inset-bottom
+      )
+  );
+  overflow-x: hidden;
+  overflow-y: auto;
+  pointer-events: none;
+  // Space for floating shadows without changing the visible card inset.
+  padding: var(--space-sm);
+  margin: calc(-1 * var(--space-sm));
+  display: grid;
+  gap: var(--space-base);
+  list-style: none;
+}
+.toast {
+  --toast-accent: var(--color-primary-container);
+  --toast-tint: var(--color-primary-fixed);
+  position: relative;
+  overflow: hidden;
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-sm);
+  padding: var(--space-base) 0.75rem 1.125rem var(--space-base);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-floating);
+}
+.toast[data-phase='entering'] {
+  animation: toast-enter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.toast[data-phase='exiting'] {
+  pointer-events: none;
+  animation: toast-exit 180ms ease-in both;
+}
+.toast__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--toast-tint);
+  color: var(--toast-accent);
+  border-radius: var(--radius-full);
+}
+.toast__copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.toast__copy strong {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.4;
+}
+.toast__copy p {
+  margin: 0.25rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.toast__close.action {
+  margin-top: -0.375rem;
+  color: var(--color-muted);
+  border-radius: var(--radius-full);
+}
+.toast__progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--toast-tint);
+}
+.toast__progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--toast-accent);
+  transform-origin: left center;
+}
+.toast--success {
+  --toast-accent: var(--color-success);
+  --toast-tint: var(--color-success-surface);
+}
+.toast--danger {
+  --toast-accent: var(--color-error);
+  --toast-tint: var(--color-error-container);
+}
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateX(calc(100% + var(--toast-inset)));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes toast-exit {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(100% + var(--toast-inset)));
+  }
+}
+@media (max-width: 40rem) {
+  .toast-stack {
+    --toast-inset: var(--space-base);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast[data-phase] {
+    animation: none;
+  }
+  .toast[data-phase='exiting'] {
+    opacity: 0;
+  }
+  .toast__progress-fill {
+    visibility: hidden;
+  }
+}

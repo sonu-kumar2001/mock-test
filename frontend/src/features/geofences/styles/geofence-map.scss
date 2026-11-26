@@ -1,0 +1,45 @@
+.geofence-map-panel {
+  min-width: 0;
+}
+.geofence-map-panel__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-base);
+}
+.geofence-map-panel__heading h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+.geofence-map-panel__heading > span,
+.geofence-map-panel__status {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+.geofence-map-panel__instruction {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin-bottom: var(--space-base);
+}
+.geofence-map-panel__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-base);
+  padding-top: var(--space-base);
+  font-size: 0.6875rem;
+}
+.geofence-map-panel__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.geofence-map-panel__legend i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+}
+.geofence-map-panel__status {
+  line-height: 1.7;
+}

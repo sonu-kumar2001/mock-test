@@ -1,0 +1,34 @@
+name: geofencing
+
+x-backend: &backend
+  build:
+    context: ./backend
+    target: runtime
+  image: geofencing-backend:local
+  env_file: ${BACKEND_ENV_FILE:-./backend/.env}
+  environment:
+    # Supabase DATABASE_URL comes from backend/.env.
+    HTTP_ADDR: ":${API_PORT:?Set API_PORT in the root environment}"
+
+services:
+  migrate:
+    <<: *backend
+    command: ["/app/migrate", "up"]
+    restart: "no"
+
+  api:
+    <<: *backend
+    # Covers the default 10s drain budget, 5s cleanup fallback and scheduling margin.
+    stop_grace_period: ${API_STOP_GRACE_PERIOD:?Set API_STOP_GRACE_PERIOD in the root environment}
+    ports:
+      - "${API_BIND_HOST:?Set API_BIND_HOST in the root environment}:${API_PORT:?Set API_PORT in the root environment}:${API_PORT:?Set API_PORT in the root environment}"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "/app/api", "healthcheck"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+

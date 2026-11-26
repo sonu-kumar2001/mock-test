@@ -1,0 +1,10 @@
+.filter-chip {
+  border-radius: var(--radius-full);
+  background: var(--color-surface-container-low);
+  min-height: 2.25rem;
+  padding: 0.4rem 0.875rem;
+}
+.filter-chip[aria-pressed='true'] {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary);
+}

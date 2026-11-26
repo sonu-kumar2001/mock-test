@@ -1,0 +1,68 @@
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 2.5rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-default);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out,
+    transform 160ms ease-out;
+}
+.action svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+.action--primary {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary);
+}
+.action--primary:hover {
+  background: var(--color-interactive-hover);
+}
+.action--secondary {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-color: var(--color-border);
+}
+.action--secondary:hover,
+.action--ghost:hover {
+  background: var(--color-surface-container-low);
+}
+.action--ghost {
+  background: transparent;
+  color: var(--color-primary);
+}
+.action:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.action:disabled {
+  background: var(--color-surface-container-low);
+  color: var(--color-muted);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+}
+.action--icon {
+  min-width: 2.5rem;
+  padding: 0.625rem;
+}
+.action__pending {
+  min-width: 0.75rem;
+}
+@media (pointer: coarse) {
+  .action {
+    min-height: 2.75rem;
+  }
+  .action--icon {
+    min-width: 2.75rem;
+  }
+}

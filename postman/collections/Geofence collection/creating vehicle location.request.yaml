@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}/vehicles/location"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"vehicle_id\": \"veh_349e91707f88f75a38c64f38bf768e35\",\r
+
+    \    \"latitude\": 18.2,\r
+
+    \    \"longitude\": 73.2,\r
+
+    \    \"timestamp\": \"2026-11-13T07:27:00Z\"\r
+
+    }"
+order: 5000

@@ -1,0 +1,57 @@
+.vehicle-registry {
+  display: grid;
+  gap: var(--space-base);
+}
+.vehicle-registry__toolbar,
+.vehicle-registry__summary,
+.vehicle-registry__filters {
+  display: flex;
+  gap: var(--space-base);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.vehicle-registry__toolbar {
+  justify-content: space-between;
+}
+.vehicle-registry__summary {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+.vehicle-registry__summary strong {
+  color: var(--color-primary);
+}
+.vehicle-registry__filters {
+  align-items: end;
+}
+.vehicle-registry__filters > .field {
+  flex: 1 1 16rem;
+}
+.vehicle-registry__search {
+  position: relative;
+}
+.vehicle-registry__search > svg {
+  position: absolute;
+  left: var(--space-md);
+  top: 0.85rem;
+  color: var(--color-muted);
+}
+.vehicle-registry__search input {
+  padding-left: 2.5rem;
+}
+.vehicle-registry__scope {
+  display: flex;
+  gap: var(--space-xs);
+}
+.vehicle-registry__hint {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+@media (max-width: 767px) {
+  .vehicle-registry__toolbar {
+    align-items: start;
+  }
+  .vehicle-registry__scope {
+    flex-wrap: wrap;
+  }
+}

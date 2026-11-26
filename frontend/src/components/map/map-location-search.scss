@@ -1,0 +1,77 @@
+.map-location-search {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-base);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.map-location-search__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.map-location-search__controls .control {
+  flex: 1;
+  min-width: 0;
+}
+.map-location-search__controls .action {
+  flex-shrink: 0;
+}
+.map-location-search__status {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+.map-location-search__status:empty {
+  display: none;
+}
+.map-location-search__results {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 14rem;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.map-location-search__results li + li {
+  border-top: 1px solid var(--color-border);
+}
+.map-location-search__results button {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-sm) var(--space-base);
+  text-align: left;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: 0.875rem;
+}
+.map-location-search__results button:hover {
+  background: var(--color-surface-container-low);
+}
+.map-location-search__results span {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+.map-location-search__attribution {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+}
+@media (max-width: 400px) {
+  .map-location-search__controls {
+    flex-wrap: wrap;
+  }
+  .map-location-search__controls .control {
+    flex-basis: 100%;
+  }
+}

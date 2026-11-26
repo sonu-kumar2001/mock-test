@@ -1,0 +1,59 @@
+.vehicle-inspector {
+  display: grid;
+  gap: var(--space-lg);
+  overflow-wrap: anywhere;
+}
+.vehicle-inspector h3 {
+  margin: 0;
+  font-size: 0.875rem;
+}
+.vehicle-inspector__identity {
+  background: var(--color-surface-container-low);
+  padding: var(--space-base);
+  border-radius: var(--radius-default);
+}
+.vehicle-inspector__identity h3 {
+  font-size: 1.125rem;
+  color: var(--color-primary);
+}
+.vehicle-inspector p {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin: 0.5rem 0 0;
+}
+.vehicle-inspector dl {
+  display: grid;
+  gap: var(--space-base);
+  margin: 0;
+}
+.vehicle-inspector dt {
+  font-size: 0.6875rem;
+  color: var(--color-muted);
+  margin-bottom: 0.3rem;
+}
+.vehicle-inspector dd {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+.vehicle-inspector__zones {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-base);
+}
+.vehicle-inspector__zones strong {
+  display: block;
+  font-size: 0.8125rem;
+}
+.vehicle-inspector__zones span {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--color-muted);
+  margin-top: 0.25rem;
+}
+.vehicle-inspector__actions {
+  display: grid;
+  gap: var(--space-base);
+  font-size: 0.8125rem;
+}

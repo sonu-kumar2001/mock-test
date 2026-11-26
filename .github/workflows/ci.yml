@@ -1,0 +1,94 @@
+name: Backend quality and startup
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Disposable PostGIS service below; independent of the local Supabase .env.
+      DATABASE_URL: postgres://geofencing:geofencing_ci@localhost:5432/geofencing?sslmode=disable
+      HTTP_ADDR: "0.0.0.0:8080"
+      ALLOWED_ORIGINS: http://localhost:5173
+      DB_MAX_CONNS: "10"
+      DB_OPERATION_TIMEOUT: 5s
+      OUTBOX_POLL_INTERVAL: 250ms
+      OUTBOX_BATCH_SIZE: "100"
+      OUTBOX_LEASE_DURATION: 10s
+      LOG_LEVEL: info
+      SHUTDOWN_TIMEOUT: 10s
+      COMPOSE_PROJECT_NAME: geofencing-ci
+      API_PORT: "18080"
+      API_BIND_HOST: 127.0.0.1
+      BACKEND_ENV_FILE: ./backend/.env.ci
+    services:
+      database:
+        image: postgis/postgis:18-3.7
+        env:
+          POSTGRES_USER: geofencing
+          POSTGRES_PASSWORD: geofencing_ci
+          POSTGRES_DB: geofencing
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U geofencing -d geofencing"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.27.4"
+          cache-dependency-path: backend/go.sum
+      - name: Backend checks and builds
+        working-directory: backend
+        run: |
+          go run ./cmd/checkformat
+          go vet ./...
+          go tool staticcheck ./...
+          go test ./...
+          go test -race ./...
+          go build -o bin/api ./cmd/api
+          go build -o bin/migrate ./cmd/migrate
+      - name: Apply migrations with the CI environment
+        working-directory: backend
+        run: ./bin/migrate up
+      - name: Build and start Compose against the isolated CI database
+        env:
+          CI_DATABASE_CONTAINER: ${{ job.services.database.id }}
+        run: |
+          cp .env.example .env
+          {
+            printf '%s\n' 'DATABASE_URL=postgres://geofencing:geofencing_ci@ci-database:5432/geofencing?sslmode=disable'
+            for name in HTTP_ADDR ALLOWED_ORIGINS DB_MAX_CONNS DB_OPERATION_TIMEOUT OUTBOX_POLL_INTERVAL OUTBOX_BATCH_SIZE OUTBOX_LEASE_DURATION LOG_LEVEL SHUTDOWN_TIMEOUT; do
+              printf '%s=%s\n' "$name" "${!name}"
+            done
+          } > backend/.env.ci
+          docker compose config --quiet
+          docker compose build
+          docker compose create
+          docker network connect --alias ci-database geofencing-ci_default "$CI_DATABASE_CONTAINER"
+          docker compose up -d --wait --wait-timeout 90
+          docker compose logs migrate
+          test "$(docker inspect -f '{{.State.ExitCode}}' "$(docker compose ps -a -q migrate)")" = 0
+          curl --fail --silent --show-error "http://${API_BIND_HOST}:${API_PORT}/readyz"
+          curl --fail --silent --show-error "http://${API_BIND_HOST}:${API_PORT}/healthz"
+      - name: Compose diagnostics and cleanup
+        if: always()
+        env:
+          CI_DATABASE_CONTAINER: ${{ job.services.database.id }}
+        run: |
+          if test -f backend/.env.ci; then
+            docker compose ps -a
+            docker compose logs --no-color --tail 100
+            docker compose stop --timeout 20
+            if test "$(docker inspect -f '{{if index .NetworkSettings.Networks "geofencing-ci_default"}}attached{{end}}' "$CI_DATABASE_CONTAINER")" = attached; then
+              docker network disconnect geofencing-ci_default "$CI_DATABASE_CONTAINER"
+            fi
+            docker compose down --timeout 20
+          fi

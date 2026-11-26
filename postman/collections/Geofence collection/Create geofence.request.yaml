@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}/geofences"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Delivery depot\",\r
+
+    \  \"description\": \"Main depot\",\r
+
+    \  \"category\": \"delivery_zone\",\r
+
+    \  \"coordinates\": [[18,73],[18,74],[19,73],[18,73]]\r
+
+    }"
+order: 1000

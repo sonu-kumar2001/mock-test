@@ -1,0 +1,30 @@
+.history-inspector {
+  display: grid;
+  gap: var(--space-base);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.history-inspector > p {
+  margin: 0;
+}
+.history-inspector__map {
+  min-width: 0;
+}
+.history-inspector__hint {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+.history-inspector dl {
+  display: grid;
+  gap: var(--space-base);
+  margin: 0;
+}
+.history-inspector dt {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  margin-bottom: var(--space-xs);
+}
+.history-inspector dd {
+  margin: 0;
+  font-size: 0.8125rem;
+}

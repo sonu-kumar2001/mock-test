@@ -1,0 +1,23 @@
+.vehicle-registration {
+  display: grid;
+  gap: var(--space-lg);
+}
+.vehicle-registration > p {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  margin: 0;
+}
+.vehicle-registration fieldset {
+  display: grid;
+  gap: var(--space-base);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.vehicle-registration__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}

@@ -1,0 +1,35 @@
+.alert-rule-form,
+.alert-rule-form__fields {
+  display: grid;
+  gap: var(--space-base);
+}
+.alert-rule-form__fields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.alert-rule-form > p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+.alert-rule-form__actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  justify-content: end;
+}
+.alert-rule-form__preview {
+  background: var(--color-surface-container-low);
+  padding: var(--space-base);
+  border-radius: var(--radius-default);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.alert-rule-form__preview p {
+  margin: var(--space-sm) 0 0;
+}
+p.alert-rule-form__hint {
+  font-size: 0.75rem;
+}

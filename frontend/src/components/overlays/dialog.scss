@@ -1,0 +1,78 @@
+.dialog {
+  padding: 0;
+  width: min(34rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  // Toasts inside the native top layer must remain anchored to the viewport.
+  overflow: visible;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+}
+.dialog::backdrop {
+  background: rgb(17 28 45 / 40%);
+}
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: dialog-enter 180ms ease-out;
+}
+.dialog--end,
+.dialog--start {
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  margin-block: 0;
+  width: min(28rem, 100%);
+}
+.dialog--end {
+  margin-right: 0;
+}
+.dialog--start {
+  margin-left: 0;
+}
+.dialog__header,
+.dialog__footer {
+  padding: var(--space-base) var(--space-lg);
+  flex-shrink: 0;
+}
+.dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-base);
+  border-bottom: 1px solid var(--color-border);
+}
+.dialog__header h2 {
+  font-size: 1.125rem;
+  margin: 0;
+}
+.dialog__body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-lg);
+}
+.dialog__footer {
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open] {
+    animation: none;
+  }
+}
+
+.dialog--wide {
+  width: min(64rem, 100%);
+}

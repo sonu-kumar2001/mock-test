@@ -1,0 +1,104 @@
+@mixin type-rule($name, $family: var(--font-family-base)) {
+  font-family: $family;
+  font-size: var(--font-#{$name}-size);
+  font-weight: var(--font-#{$name}-weight);
+  line-height: var(--font-#{$name}-line-height);
+  letter-spacing: var(--font-#{$name}-letter-spacing);
+}
+
+body {
+  @include type-rule(body-lg);
+  font-weight: var(--font-weight-regular);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-family-heading);
+  text-wrap: balance;
+}
+
+h1 {
+  @include type-rule(display-lg);
+}
+h2 {
+  @include type-rule(headline-xl);
+}
+h3 {
+  @include type-rule(headline-md);
+}
+h4,
+h5,
+h6 {
+  @include type-rule(headline-sm);
+}
+p {
+  max-width: 65ch;
+}
+
+code,
+kbd,
+samp,
+pre,
+.font-mono {
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.display-lg {
+  @include type-rule(display-lg);
+}
+
+.display-lg-mobile {
+  @include type-rule(display-lg-mobile);
+}
+
+.headline-xl {
+  @include type-rule(headline-xl);
+}
+
+.headline-md {
+  @include type-rule(headline-md);
+}
+
+.headline-sm {
+  @include type-rule(headline-sm);
+}
+
+.body-lg {
+  @include type-rule(body-lg, var(--font-family-mono));
+  font-variant-numeric: tabular-nums;
+}
+
+.body-md {
+  @include type-rule(body-md, var(--font-family-mono));
+  font-variant-numeric: tabular-nums;
+}
+
+.body-sm {
+  @include type-rule(body-sm, var(--font-family-mono));
+  font-variant-numeric: tabular-nums;
+}
+
+.data-metric {
+  @include type-rule(data-metric, var(--font-family-mono));
+  font-variant-numeric: tabular-nums;
+}
+
+.label-md {
+  @include type-rule(label-md);
+}
+
+.label-xs {
+  @include type-rule(label-xs);
+}
+
+@media (max-width: 767px) {
+  h1,
+  .display-lg {
+    @include type-rule(display-lg-mobile);
+  }
+}

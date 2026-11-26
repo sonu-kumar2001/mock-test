@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{base_url}}/vehicles"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "vehicle_number": "KA-01-AB-9999",
+        "driver_name": "John Doe",
+        "vehicle_type": "truck",
+        "phone": "1234567890"
+    }
+order: 3000

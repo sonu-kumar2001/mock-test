@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{base_url}}/vehicles/location/veh_349e91707f88f75a38c64f38bf768e35"
+method: GET
+order: 6000

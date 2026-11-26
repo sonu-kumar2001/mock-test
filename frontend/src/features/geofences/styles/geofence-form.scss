@@ -1,0 +1,105 @@
+.geofence-form {
+  min-width: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.geofence-form__heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+.geofence-form__heading h2 {
+  font-size: 1.125rem;
+  margin: 0;
+}
+.geofence-form__heading p {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin: var(--space-xs) 0 0;
+}
+.geofence-form__fields {
+  display: grid;
+  gap: var(--space-base);
+  padding: var(--space-lg);
+  border: 0;
+  min-width: 0;
+  margin: 0;
+}
+.geofence-form__mode {
+  display: flex;
+  gap: var(--space-xs);
+}
+.geofence-form__mode > button {
+  flex: 1;
+  font-size: 0.75rem;
+  padding-inline: var(--space-sm);
+}
+.geofence-form__boundary-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.geofence-form__boundary-heading h3 {
+  font-size: 0.875rem;
+  margin: 0;
+}
+.geofence-form__boundary-heading > span,
+.geofence-form__hint,
+.geofence-form__empty {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin: 0;
+}
+.geofence-form__points {
+  display: grid;
+  gap: var(--space-base);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.geofence-form__points > li {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr) minmax(0, 1fr) 2.25rem;
+  gap: var(--space-sm);
+  align-items: start;
+}
+.geofence-form__points .control {
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  padding-inline: var(--space-sm);
+}
+.geofence-form__points .field__label {
+  font-size: 0.6875rem;
+}
+.geofence-form__points .field__required {
+  display: none;
+}
+.geofence-form__points .action--icon {
+  margin-top: 1.3rem;
+}
+.geofence-form__point-number {
+  font-family: var(--font-family-mono);
+  font-size: 0.6875rem;
+  margin-top: 2rem;
+  color: var(--color-muted);
+}
+.geofence-form__boundary-actions {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+.geofence-form__footer {
+  display: grid;
+  gap: var(--space-base);
+  padding: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+.geofence-form__footer > span {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}

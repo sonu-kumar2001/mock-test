@@ -1,0 +1,64 @@
+.base-map {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-surface-container-low);
+}
+.base-map__canvas {
+  height: clamp(24rem, 58dvh, 42rem);
+  width: 100%;
+  font-family: var(--font-family-base);
+  z-index: 0;
+}
+.base-map__notice {
+  position: absolute;
+  top: var(--space-base);
+  left: var(--space-base);
+  right: 4.5rem;
+  z-index: var(--z-map-controls);
+}
+.base-map__notice button {
+  border: 0;
+  padding: 0.5rem;
+  background: transparent;
+  text-decoration: underline;
+  color: inherit;
+  cursor: pointer;
+}
+.map-controls {
+  position: absolute;
+  top: var(--space-base);
+  right: var(--space-base);
+  z-index: var(--z-map-controls);
+  display: grid;
+  gap: var(--space-xs);
+}
+.polygon-editor {
+  position: absolute;
+  left: var(--space-base);
+  right: var(--space-base);
+  bottom: 2rem;
+  z-index: var(--z-map-controls);
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  flex-wrap: wrap;
+  padding: var(--space-sm);
+  border-radius: var(--radius-default);
+  background: var(--color-surface);
+}
+.polygon-editor__hint {
+  flex: 1 1 12rem;
+  font-size: 0.8125rem;
+}
+@media (max-width: 767px) {
+  .base-map__canvas {
+    height: 24rem;
+  }
+}
+
+.base-map--compact .base-map__canvas {
+  height: 17rem;
+}

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base_url}}/alerts/configure"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"geofence_id\": \"geo_53a0bca7f3baafd73f3f75593a593f3b\",\r
+
+    \    \"vehicle_id\": \"veh_349e91707f88f75a38c64f38bf768e35\",\r
+
+    \    \"event_type\": \"both\"\r
+
+    }"
+order: 7000

@@ -1,0 +1,30 @@
+.alert-rules {
+  display: grid;
+  gap: var(--space-base);
+}
+.alert-rules__toolbar,
+.alert-rules__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-base);
+  align-items: center;
+}
+.alert-rules__toolbar {
+  justify-content: space-between;
+}
+.alert-rules__toolbar > strong {
+  font-size: 0.875rem;
+  color: var(--color-primary);
+}
+.alert-rules__filters {
+  align-items: end;
+}
+.alert-rules__filters > .field {
+  flex: 1 1 14rem;
+}
+.alert-rules__hint {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  max-width: 75ch;
+}

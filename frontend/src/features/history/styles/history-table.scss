@@ -1,0 +1,16 @@
+.history-table {
+  min-width: 0;
+}
+.history-table table {
+  min-width: 47rem;
+}
+.history-table td {
+  vertical-align: top;
+}
+.history-table td.font-mono,
+.history-table time {
+  font-size: 0.75rem;
+}
+.history-table__row--selected {
+  background: var(--color-selected);
+}

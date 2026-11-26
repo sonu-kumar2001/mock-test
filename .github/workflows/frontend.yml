@@ -1,0 +1,38 @@
+name: Frontend quality
+
+on:
+  push:
+    paths: ['frontend/**', '.github/workflows/frontend.yml']
+  pull_request:
+    paths: ['frontend/**', '.github/workflows/frontend.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      VITE_API_BASE_URL: http://localhost:8080
+      VITE_MAP_TILE_URL: https://tile.openstreetmap.org/{z}/{x}/{y}.png
+      VITE_MAP_ATTRIBUTION: © OpenStreetMap contributors
+      VITE_PLACE_SEARCH_URL: https://photon.komoot.io/api/
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run check:boundaries
+      - name: Run core unit tests
+        run: npm run test:unit
+      - run: npm run build

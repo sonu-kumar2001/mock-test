@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{base_url}}/violations/history?vehicle_id=veh_349e91707f88f75a38c64f38bf768e35"
+method: GET
+queryParams:
+  vehicle_id: veh_349e91707f88f75a38c64f38bf768e35
+order: 9000

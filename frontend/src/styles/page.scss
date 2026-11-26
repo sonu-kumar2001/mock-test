@@ -1,0 +1,10 @@
+.page {
+  max-width: 100rem;
+  margin-inline: auto;
+  padding: var(--space-xl);
+}
+@media (max-width: 767px) {
+  .page {
+    padding: var(--space-lg) var(--space-base);
+  }
+}

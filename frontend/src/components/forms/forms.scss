@@ -1,0 +1,84 @@
+.field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.field__label {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: var(--color-ink);
+}
+.field__required,
+.field__hint {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+.field__hint,
+.field__error {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+.field__error {
+  color: var(--color-error);
+}
+.control {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-default);
+  background: var(--color-surface);
+  font-size: 0.875rem;
+}
+.control::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+.control:is([type='date'], [type='time'], [type='datetime-local']):not(
+    :disabled
+  ):not([readonly]) {
+  cursor: pointer;
+}
+.control::-webkit-calendar-picker-indicator {
+  cursor: inherit;
+}
+.control:hover:not(:disabled) {
+  border-color: var(--color-primary-container);
+}
+.control[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+.control:disabled {
+  background: var(--color-surface-container-low);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+.control--textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.choice input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--color-primary-container);
+  flex-shrink: 0;
+}
+.choice:has(input:disabled) {
+  cursor: not-allowed;
+  color: var(--color-muted);
+}
+.choice-group {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
